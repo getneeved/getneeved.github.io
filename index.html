@@ -36,20 +36,18 @@ body{
     radial-gradient(1000px 700px at 96% 8%,rgba(190,194,200,.05),transparent 60%),
     radial-gradient(820px 640px at 55% 108%,rgba(140,144,150,.05),transparent 62%),
     linear-gradient(160deg,#101112 0%,#17181b 52%,#121315 100%);
-  background-attachment:fixed;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:14px 14px 10px;
 }
 ::selection{background:rgba(255,255,255,.3)}
 main{width:100%;max-width:640px;max-height:100%;display:flex;flex-direction:column;animation:pageIn .45s ease backwards}
-@keyframes pageIn{from{opacity:0;filter:blur(10px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){main{animation:none}.card::before,.card::after{animation:none}}
 @property --chase{syntax:"<angle>";initial-value:0deg;inherits:false}
 .card{
   position:relative;isolation:isolate;
-  background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);
+  background:rgba(23,26,32,.96);border:1px solid var(--stroke);border-radius:var(--radius);
   box-shadow:var(--shadow);padding:26px 34px 22px;text-align:center;overflow:hidden;flex:0 1 auto;
-  backdrop-filter:blur(13px) saturate(140%);-webkit-backdrop-filter:blur(13px) saturate(140%);
 }
 .card::before,.card::after{
   content:"";position:absolute;inset:0;border-radius:var(--radius);padding:3px;pointer-events:none;
@@ -59,7 +57,8 @@ main{width:100%;max-width:640px;max-height:100%;display:flex;flex-direction:colu
   mask-composite:exclude;
   animation:chase 5s linear infinite;
 }
-.card::after{filter:blur(14px);opacity:.6}
+.card::after{inset:-8px;border-radius:22px;padding:11px;opacity:.22}
+html.paused .card::before,html.paused .card::after{animation-play-state:paused}
 @keyframes chase{to{--chase:360deg}}
 h1{font-family:var(--font-display);font-size:clamp(2.2rem,7vw,2.9rem);font-weight:600;line-height:1.05;margin:0 0 2px}
 .handle{color:var(--accent);font-size:1rem;letter-spacing:.02em;margin:0 0 8px}
@@ -163,5 +162,6 @@ footer .spark{color:var(--accent);vertical-align:-2px;margin-left:2px}
   </section>
   <footer>Built with Muse <svg class="spark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2l1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8z" fill="currentColor"/></svg></footer>
 </main>
+<script>document.addEventListener("visibilitychange",function(){document.documentElement.classList.toggle("paused",document.hidden)});</script>
 </body>
 </html>

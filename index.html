@@ -115,9 +115,17 @@ footer .spark{color:var(--accent);vertical-align:-2px;margin-left:2px}
   h1{font-size:2rem}
   .section-label{margin:12px 0 6px}
   .social{padding:8px 11px}
-  .featured{padding:10px 13px}
-  .featured .mark{width:38px;height:38px}
+  .featured{padding:8px 13px}
+  .featured .mark{width:34px;height:34px}
+  .featured .name{font-size:1.25rem}
   footer{margin-top:8px}
+}
+@media (max-height:600px){
+  .featured-grid{gap:8px}
+  .featured{padding:7px 12px}
+  .featured .mark{width:30px;height:30px}
+  .featured .mark .fa-solid{font-size:18px}
+  .socials{gap:8px}
 }
 </style>
 </head>
@@ -143,6 +151,13 @@ footer .spark{color:var(--accent);vertical-align:-2px;margin-left:2px}
       <span class="mark" aria-hidden="true"><i class="fa-solid fa-atom"></i></span>
       <span>
         <span class="name">ReactLab</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </a>
+    <a class="featured" href="https://github.com/getneeved/works-and-theories" aria-labelledby="featured-label">
+      <span class="mark" aria-hidden="true"><i class="fa-solid fa-book"></i></span>
+      <span>
+        <span class="name">Works &amp; Theories</span>
       </span>
       <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
     </a>

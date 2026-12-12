@@ -19,6 +19,7 @@
   --ink-soft:#3a3f4b;
   --muted:#6b7280;
   --accent:#b8860b;
+  --icon:#4b5563;
   --glass:rgba(255,255,255,.82);
   --glass-strong:rgba(255,255,255,.92);
   --glass-hover:#ffffff;
@@ -63,7 +64,7 @@ main{
   animation:pageIn .45s cubic-bezier(.22,1,.36,1) backwards;
 }
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){main{animation:none}.card::before,.card::after{animation:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}.card::before{animation:none}}
 @property --chase{syntax:"<angle>";initial-value:0deg;inherits:false}
 .card{
   position:relative;
@@ -76,11 +77,11 @@ main{
   box-shadow:var(--shadow);
   padding:24px 26px 18px;
   text-align:center;
-  overflow:hidden; /* clips RGB + content cleanly */
+  overflow:hidden;
   flex:0 1 auto;
   min-height:0;
 }
-/* RGB border */
+/* Clean RGB border — no outer glow, so no hard clipped corners */
 .card::before{
   content:"";
   position:absolute;
@@ -96,25 +97,7 @@ main{
   animation:chase 5.5s linear infinite;
   z-index:2;
 }
-/* soft outer glow (clipped by overflow:hidden so no hard corners / no horizontal scroll) */
-.card::after{
-  content:"";
-  position:absolute;
-  inset:-6px;
-  border-radius:calc(var(--radius) + 6px);
-  padding:10px;
-  pointer-events:none;
-  background:conic-gradient(from var(--chase),#ff004c,#ff8a00,#ffee00,#00e676,#00b0ff,#7a00ff,#ff004c);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask-composite:exclude;
-  opacity:.12;
-  filter:blur(4px);
-  animation:chase 5.5s linear infinite;
-  z-index:1;
-}
-html.paused .card::before,html.paused .card::after{animation-play-state:paused}
+html.paused .card::before{animation-play-state:paused}
 @keyframes chase{to{--chase:360deg}}
 
 h1{
@@ -127,7 +110,7 @@ h1{
   color:#0f1115;
 }
 .handle{
-  color:var(--accent);
+  color:var(--ink-soft);
   font-size:.98rem;
   letter-spacing:.02em;
   margin:0 0 10px;
@@ -191,7 +174,7 @@ h1{
   width:22px;
   text-align:center;
   font-size:1.2rem;
-  color:#4b5563;
+  color:var(--icon);
   transition:color .15s ease;
 }
 .social:hover .fa-brands,
@@ -232,7 +215,7 @@ h1{
   justify-content:center;
   background:#fff;
   border:1px solid var(--stroke-soft);
-  color:var(--accent);
+  color:var(--icon);
   box-shadow:0 1px 4px rgba(15,20,40,.04);
 }
 .featured .mark .fa-solid{font-size:1.15rem}
